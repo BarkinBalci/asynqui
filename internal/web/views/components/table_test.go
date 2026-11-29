@@ -313,7 +313,7 @@ func TestThroughputChart(t *testing.T) {
 		t.Error("x cells")
 	}
 	// The same data for screen readers.
-	tbl := doc.Find("table#tp-data.sr-only")
+	tbl := doc.Find(".sr-only > table#tp-data")
 	var head []string
 	tbl.Find("thead th").Each(func(_ int, s *goquery.Selection) { head = append(head, s.Text()) })
 	if strings.Join(head, "|") != "Date|Processed|Failed|Failure rate" || tbl.Find("tbody tr").Length() != 7 {
