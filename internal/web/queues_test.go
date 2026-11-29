@@ -40,8 +40,8 @@ func TestQueuesPage(t *testing.T) {
 	if got := text(doc.Find("main h1")); got != "Queues" {
 		t.Errorf("h1 = %q", got)
 	}
-	if got := text(doc.Find("#conn-health .badge")); got != "Healthy" {
-		t.Errorf("badge = %q", got)
+	if doc.Find("#conn-health").Length() != 0 {
+		t.Error("health badge on the Queues page")
 	}
 	var crumbs []string
 	doc.Find(".crumbs li").Each(func(_ int, s *goquery.Selection) { crumbs = append(crumbs, text(s)) })
@@ -198,7 +198,7 @@ func TestQueuesFragment(t *testing.T) {
 		}
 		ids = append(ids, id)
 	})
-	if got := strings.Join(ids, " "); got != "queues-poll conn-health conn-state queues-table throughput updated-at sidebar-conns" {
+	if got := strings.Join(ids, " "); got != "queues-poll conn-state queues-table throughput updated-at sidebar-conns" {
 		t.Errorf("oob ids = %q", got)
 	}
 	if diff := cmp.Diff([]string{"critical", "default", "image-resize", "low"}, rowNames(doc)); diff != "" {
@@ -492,8 +492,8 @@ func TestHealthReadOnce(t *testing.T) {
 	}
 	h, _ := newTestServer(t, testOpts{conns: conns})
 	doc := parse(t, do(t, h, request{path: "/c/main"}))
-	if text(doc.Find("#conn-health")) == "Unreachable" || doc.Find("#nav-main .dot-down").Length() != 0 || len(rowNames(doc)) != 4 {
-		t.Errorf("badge %q, sidebar down %d, rows %d", text(doc.Find("#conn-health")), doc.Find("#nav-main .dot-down").Length(), len(rowNames(doc)))
+	if doc.Find("#nav-main .dot-down").Length() != 0 || len(rowNames(doc)) != 4 {
+		t.Errorf("sidebar down %d, rows %d", doc.Find("#nav-main .dot-down").Length(), len(rowNames(doc)))
 	}
 }
 
@@ -506,8 +506,8 @@ func TestQueuesUnavailable(t *testing.T) {
 		if doc.Find("aside.side").Length() != 1 || text(doc.Find("main h1")) != "Queues" {
 			t.Fatal("not inside the layout")
 		}
-		if text(doc.Find("#conn-health")) != "Unreachable" || doc.Find("#queues").Length() != 0 {
-			t.Error("badge or table wrong")
+		if doc.Find("#nav-analytics .dot-down").Length() != 1 || doc.Find("#queues").Length() != 0 {
+			t.Error("sidebar dot or table wrong")
 		}
 		if _, hidden := doc.Find("#throughput").Attr("hidden"); !hidden {
 			t.Error("chart shown without data")
@@ -522,16 +522,16 @@ func TestQueuesUnavailable(t *testing.T) {
 			msg != "NOAUTH Authentication required." {
 			t.Errorf("error = %q %q", title, msg)
 		}
-		if doc.Find("#nav-main .dot-down").Length() != 0 || text(doc.Find("#conn-health")) == "Unreachable" {
+		if doc.Find("#nav-main .dot-down").Length() != 0 {
 			t.Error("an error reply shows the connection down")
 		}
 	})
-	t.Run("unreachable: the badge is down", func(t *testing.T) {
+	t.Run("unreachable: the sidebar shows it down", func(t *testing.T) {
 		conns := defaultConns()
 		conns.queueErrs = map[string]error{"main": unreachable("connection refused")}
 		h, _ := newTestServer(t, testOpts{conns: conns})
-		if got := text(parse(t, do(t, h, request{path: "/c/main"})).Find("#conn-health")); got != "Unreachable" {
-			t.Errorf("badge = %q", got)
+		if parse(t, do(t, h, request{path: "/c/main"})).Find("#nav-main .dot-down").Length() != 1 {
+			t.Error("sidebar dot not down")
 		}
 	})
 	t.Run("no queues", func(t *testing.T) {

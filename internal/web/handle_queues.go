@@ -160,11 +160,7 @@ func (d *deps) queuesModel(r *http.Request, a access, v queuesView, ans answer) 
 	})
 	m := pages.Queues{
 		Layout:  d.liveLayout(r, a, components.SectionQueues, rd),
-		Health:  healthView(a.health.State),
 		FormURL: d.url("c", name, "queues", "pause"),
-	}
-	if rd.down {
-		m.Health = components.HealthDown
 	}
 	if rd.state == pages.DataReady {
 		if v.queue != "" && (errors.Is(histErr, conn.ErrQueueNotFound) || !slices.ContainsFunc(rows, func(q conn.Queue) bool { return q.Name == v.queue })) {

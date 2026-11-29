@@ -49,7 +49,6 @@ const (
 	// request the page makes.
 	QueuesPageID    = "queues-page"
 	QueuesPollID    = "queues-poll"
-	ConnHealthID    = "conn-health"
 	ConnStateID     = "conn-state"
 	ChartBodyID     = "tp-chart"
 	RangeFormID     = "tp-range"
@@ -70,7 +69,6 @@ const (
 // chart.
 type Queues struct {
 	Layout views.Layout
-	Health components.Health
 	// Live is the polling frame. A poll leaves the chart's controls alone
 	// (an open select stays open) and swaps only the chart body.
 	Live  Live
