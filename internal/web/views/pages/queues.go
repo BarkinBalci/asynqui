@@ -70,7 +70,6 @@ const (
 // chart.
 type Queues struct {
 	Layout views.Layout
-	Addr   string
 	Health components.Health
 	// Live is the polling frame. A poll leaves the chart's controls alone
 	// (an open select stays open) and swaps only the chart body.

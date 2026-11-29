@@ -138,7 +138,7 @@ templ entryBody(m SchedulerEntry, oob bool) {
 			<h1 class="h1">{ m.TaskType }</h1>
 			<div class="detail-id">
 				<span class="mono">{ m.ID }</span>
-				@components.CopyIDButton(CopyIDButtonID, m.ID)
+				@components.CopyButton(CopyIDButtonID, m.ID, "Copy ID")
 			</div>
 		</div>
 		<div class="detail-cols">

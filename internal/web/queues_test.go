@@ -40,9 +40,6 @@ func TestQueuesPage(t *testing.T) {
 	if got := text(doc.Find("main h1")); got != "Queues" {
 		t.Errorf("h1 = %q", got)
 	}
-	if got := text(doc.Find(".head-title .mono")); got != "redis-main.internal:6379/0" {
-		t.Errorf("address = %q", got)
-	}
 	if got := text(doc.Find("#conn-health .badge")); got != "Healthy" {
 		t.Errorf("badge = %q", got)
 	}

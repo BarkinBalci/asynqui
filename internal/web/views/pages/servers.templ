@@ -139,7 +139,7 @@ templ serverBody(m Server, oob bool) {
 			</div>
 			<div class="detail-id">
 				<span class="mono">{ m.Row.ID }</span>
-				@components.CopyIDButton(CopyIDButtonID, m.Row.ID)
+				@components.CopyButton(CopyIDButtonID, m.Row.ID, "Copy ID")
 			</div>
 		</div>
 		<div class="detail-cols">

@@ -28,12 +28,13 @@ func busyWidth(busy, concurrency int64) string {
 	return strconv.FormatFloat(100*float64(min(busy, concurrency))/float64(concurrency), 'f', 1, 64)
 }
 
-// CopyIDButton copies the full ID value. Like every copy button it is
-// rendered hidden and shown by app.js where the Clipboard API exists.
-templ CopyIDButton(id, value string) {
+// CopyButton is a button labelled label that copies value. Like every copy
+// button it is rendered hidden and shown by app.js where the Clipboard API
+// exists.
+templ CopyButton(id, value, label string) {
 	<button id={ id } type="button" class="btn sm" data-copy={ value } hidden>
 		@IconCopy("14")
-		Copy ID
+		{ label }
 	</button>
 }
 

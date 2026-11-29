@@ -65,7 +65,7 @@ templ taskMain(m Task, oob bool) {
 				</div>
 				<div class="detail-id">
 					<span class="mono id-full"><bdi>{ format.VisibleID(m.ID) }</bdi></span>
-					@components.CopyIDButton("task-copy-id", m.ID)
+					@components.CopyButton("task-copy-id", m.ID, "Copy ID")
 				</div>
 			</div>
 			@taskActions(m, false)

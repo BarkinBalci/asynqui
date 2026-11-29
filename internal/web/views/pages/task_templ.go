@@ -328,7 +328,7 @@ func taskMain(m Task, oob bool) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = components.CopyIDButton("task-copy-id", m.ID).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = components.CopyButton("task-copy-id", m.ID, "Copy ID").Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

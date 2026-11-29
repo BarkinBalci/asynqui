@@ -33,8 +33,8 @@ func TestBusyBar(t *testing.T) {
 	}
 }
 
-func TestCopyIDButton(t *testing.T) {
-	b := render(t, CopyIDButton("copy-id", "c3e81b90-04aa-4f1e-9d27-6b52e0c8a113")).Find("button#copy-id")
+func TestCopyButton(t *testing.T) {
+	b := render(t, CopyButton("copy-id", "c3e81b90-04aa-4f1e-9d27-6b52e0c8a113", "Copy ID")).Find("button#copy-id")
 	if b.AttrOr("data-copy", "") != "c3e81b90-04aa-4f1e-9d27-6b52e0c8a113" || text(b) != "Copy ID" || b.AttrOr("type", "") != "button" {
 		t.Errorf("button = %v", b.Nodes)
 	}

@@ -16,7 +16,10 @@ templ InfoPage(m Info) {
 				<h1 class="h1">
 					@components.SectionName(components.SectionInfo, m.Valkey)
 				</h1>
-				<span class="mono muted">{ m.Addr }</span>
+				<div class="detail-id">
+					<span class="mono">{ m.Addr }</span>
+					@components.CopyButton(CopyAddrID, m.Addr, "Copy address")
+				</div>
 			</div>
 			@liveBanner(m.Live, infoFailed(), false)
 			@infoCards(m, false)

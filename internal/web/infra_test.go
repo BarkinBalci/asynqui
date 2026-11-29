@@ -764,6 +764,9 @@ func TestInfoPage(t *testing.T) {
 		if got := text(doc.Find("#info-page .head-title .mono")); got != "redis-main.internal:6379/0" {
 			t.Errorf("address = %q", got)
 		}
+		if v, _ := doc.Find("#copy-addr").Attr("data-copy"); v != "redis-main.internal:6379/0" || text(doc.Find("#copy-addr")) != "Copy address" {
+			t.Errorf("copy address = %q %q", v, text(doc.Find("#copy-addr")))
+		}
 		if got := crumbsOf(doc); got != "Overview / main / Redis info" {
 			t.Errorf("crumbs = %q", got)
 		}

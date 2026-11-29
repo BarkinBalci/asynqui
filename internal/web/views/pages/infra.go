@@ -66,6 +66,7 @@ const (
 	InfoCardsID      = "info-cards"
 	InfoRawID        = "info-raw"
 	CopyIDButtonID   = "copy-id"
+	CopyAddrID       = "copy-addr"
 	PayloadID        = "payload"
 	RawInfoID        = "raw-info"
 )
