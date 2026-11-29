@@ -14,12 +14,9 @@ templ QueuesPage(m Queues) {
 		<div id={ QueuesPageID } class="content-region" hx-sync="this:queue last">
 			@livePoll(m.Live, false)
 			<div class="page-head">
-				<div class="head-title">
-					<h1 class="h1">
-						@components.SectionName(components.SectionQueues, false)
-					</h1>
-					<span class="mono muted">{ m.Addr }</span>
-				</div>
+				<h1 class="h1">
+					@components.SectionName(components.SectionQueues, false)
+				</h1>
 				@connHealth(m.Health, false)
 			</div>
 			@liveBanner(m.Live, queuesFailed(), false)
