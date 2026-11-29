@@ -63,24 +63,26 @@ templ ThroughputChart(c Chart) {
 			</div>
 			<div></div>
 		</div>
-		<table id={ c.ID + "-data" } class="sr-only">
-			<caption>Throughput</caption>
-			<thead>
-				<tr><th scope="col">Date</th><th scope="col">Processed</th><th scope="col">Failed</th><th scope="col">Failure rate</th></tr>
-			</thead>
-			<tbody>
-				for _, d := range c.Days {
-					<tr>
-						<th scope="row">
-							@dayName(d)
-						</th>
-						<td>{ format.Number(d.Processed) }</td>
-						<td>{ format.Number(d.Failed) }</td>
-						<td>{ format.Percent(d.Failed, d.Processed) }</td>
-					</tr>
-				}
-			</tbody>
-		</table>
+		<div class="sr-only">
+			<table id={ c.ID + "-data" }>
+				<caption>Throughput</caption>
+				<thead>
+					<tr><th scope="col">Date</th><th scope="col">Processed</th><th scope="col">Failed</th><th scope="col">Failure rate</th></tr>
+				</thead>
+				<tbody>
+					for _, d := range c.Days {
+						<tr>
+							<th scope="row">
+								@dayName(d)
+							</th>
+							<td>{ format.Number(d.Processed) }</td>
+							<td>{ format.Number(d.Failed) }</td>
+							<td>{ format.Percent(d.Failed, d.Processed) }</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
 	</div>
 }
 

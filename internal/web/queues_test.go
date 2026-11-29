@@ -650,7 +650,7 @@ func TestQueuesThroughput(t *testing.T) {
 			if n := card.Find("svg rect.band").Length(); n != tt.days {
 				t.Errorf("%d day bands, want %d", n, tt.days)
 			}
-			if n := card.Find("table.sr-only tbody tr").Length(); n != tt.days {
+			if n := card.Find(".sr-only > table tbody tr").Length(); n != tt.days {
 				t.Errorf("%d data rows, want %d", n, tt.days)
 			}
 		})
