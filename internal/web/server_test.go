@@ -205,21 +205,21 @@ func TestStaticAssets(t *testing.T) {
 		}
 	}
 
-	// Fonts referenced by the stylesheet resolve, next to it, to servable
+	// Files referenced by the stylesheet resolve, next to it, to servable
 	// files.
-	fonts := regexp.MustCompile(`url\(([^)]+)\)`).FindAllStringSubmatch(css, -1)
-	if len(fonts) != 6 {
-		t.Fatalf("stylesheet font urls = %d, want 6", len(fonts))
+	refs := regexp.MustCompile(`url\(([^)]+)\)`).FindAllStringSubmatch(css, -1)
+	if len(refs) != 7 {
+		t.Fatalf("stylesheet urls = %d, want 7", len(refs))
 	}
 	cssURL := urls[slices.IndexFunc(urls, func(u string) bool { return strings.HasSuffix(u, ".css") })]
-	for _, m := range fonts {
+	for _, m := range refs {
 		u := path.Join(path.Dir(cssURL), m[1])
 		if !hashed.MatchString(u) {
-			t.Errorf("font %s not hashed", u)
+			t.Errorf("%s not hashed", u)
 		}
 		rec := do(t, h, request{path: u})
-		if rec.Code != http.StatusOK || rec.Header().Get("Content-Type") != "font/woff2" {
-			t.Errorf("GET %s = %d %q", u, rec.Code, rec.Header().Get("Content-Type"))
+		if ct := rec.Header().Get("Content-Type"); rec.Code != http.StatusOK || ct != wantType[path.Ext(u)] {
+			t.Errorf("GET %s = %d %q", u, rec.Code, ct)
 		}
 	}
 

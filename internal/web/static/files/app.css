@@ -543,7 +543,7 @@ html:not(.js) .js-only{display:none}
 .seg a:hover{background:var(--control-hover);color:var(--text-2);text-decoration:none}
 .seg a.on{background:var(--seg-on-bg);color:var(--seg-on-fg);font-weight:600}
 .seg a:focus-visible{outline-offset:-2px}
-.select{height:34px;padding:0 10px;border:1px solid var(--control-border);border-radius:var(--radius);background:var(--field-bg);color:var(--text);font-size:13px}
+.select{height:34px;padding:0 28px 0 10px;border:1px solid var(--control-border);border-radius:var(--radius);background:var(--field-bg) url(chevron.svg) no-repeat right 10px center;color:var(--text);font-size:13px;appearance:none}
 
 /* throughput chart */
 .tp-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
