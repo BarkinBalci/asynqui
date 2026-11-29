@@ -61,7 +61,7 @@ templ SidebarConnList(m Sidebar, oob bool) {
 templ connItem(c SidebarConn) {
 	<a id={ NavConnID(c.Name) } class="citem" href={ templ.SafeURL(c.URL) }>
 		<span class="citem-name">
-			{ c.Name }{ " " }
+			<span class="citem-label" title={ c.Name }>{ c.Name }</span>{ " " }
 			@StatusDot(c.Health)
 		</span>
 		<span class="citem-addr" title={ c.Addr }>{ c.Addr }</span>
