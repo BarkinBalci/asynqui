@@ -61,15 +61,15 @@ func TestQueuesPollAnswers(t *testing.T) {
 		hasTable bool
 	}{
 		{"user request: every region", defaultConns, request{path: "/c/main?range=7d", htmx: true},
-			"queues-poll conn-health conn-state queues-table throughput updated-at sidebar-conns", "", "/c/main?range=7d", true},
+			"queues-poll conn-state queues-table throughput updated-at sidebar-conns", "", "/c/main?range=7d", true},
 		{"poll: chart body only", defaultConns, pollRequest("/c/main?range=7d"),
-			"queues-poll conn-health conn-state queues-table tp-chart updated-at sidebar-conns", "", "/c/main?range=7d", true},
+			"queues-poll conn-state queues-table tp-chart updated-at sidebar-conns", "", "/c/main?range=7d", true},
 		{"poll finds no data: the table stays", failing, pollRequest("/c/main"),
-			"queues-poll conn-health conn-state updated-at sidebar-conns", "LOADING Redis is loading the dataset in memory", "/c/main", false},
+			"queues-poll conn-state updated-at sidebar-conns", "LOADING Redis is loading the dataset in memory", "/c/main", false},
 		{"init poll without data", failing, pollRequest("/c/main?poll=init"),
-			"queues-poll conn-health conn-state queues-table throughput updated-at sidebar-conns", "", "/c/main?poll=init", false},
+			"queues-poll conn-state queues-table throughput updated-at sidebar-conns", "", "/c/main?poll=init", false},
 		{"init poll with data: back to normal", defaultConns, pollRequest("/c/main?poll=init"),
-			"queues-poll conn-health conn-state queues-table throughput updated-at sidebar-conns", "", "/c/main", true},
+			"queues-poll conn-state queues-table throughput updated-at sidebar-conns", "", "/c/main", true},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

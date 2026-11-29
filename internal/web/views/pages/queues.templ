@@ -17,7 +17,6 @@ templ QueuesPage(m Queues) {
 				<h1 class="h1">
 					@components.SectionName(components.SectionQueues, false)
 				</h1>
-				@connHealth(m.Health, false)
 			</div>
 			@liveBanner(m.Live, queuesFailed(), false)
 			<section class="card tbl-card" aria-label="Queues">
@@ -47,7 +46,6 @@ templ QueuesPage(m Queues) {
 // while the page shows a table it keeps the table and shows a banner.
 templ QueuesPoll(m Queues) {
 	@livePoll(m.Live, true)
-	@connHealth(m.Health, true)
 	@liveBanner(m.Live, queuesFailed(), true)
 	if !m.Live.Keep {
 		@queuesTable(m, true)
@@ -113,12 +111,6 @@ templ deleteTitle() {
 
 templ deleteLabel() {
 	Delete
-}
-
-templ connHealth(h components.Health, oob bool) {
-	<span id={ ConnHealthID } { components.OOB(oob)... }>
-		@components.HealthBadge(h)
-	</span>
 }
 
 templ queuesTable(m Queues, oob bool) {
