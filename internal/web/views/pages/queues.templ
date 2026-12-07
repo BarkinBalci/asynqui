@@ -183,9 +183,9 @@ templ queuesTable(m Queues, oob bool) {
 							<td class={ "num", templ.KV("c-retry", r.Retry > 0) }>{ format.Number(r.Retry) }</td>
 							<td class={ "num", templ.KV("c-archived", r.Archived > 0) }>{ format.Number(r.Archived) }</td>
 							if r.Paused {
-								<td class="num">—</td>
+								<td>—</td>
 							} else {
-								<td class={ "num", templ.KV("c-failed", r.LatencyHigh) }>{ format.Latency(r.Latency) }</td>
+								<td if r.LatencyHigh { class="c-failed" }>{ format.Latency(r.Latency) }</td>
 							}
 							<td class="num">{ format.Bytes(r.Memory) }</td>
 							<td class="num">{ format.Number(r.Processed) }</td>
@@ -205,7 +205,7 @@ templ queuesTable(m Queues, oob bool) {
 							<td class="num">{ format.Number(m.Total.Scheduled) }</td>
 							<td class="num">{ format.Number(m.Total.Retry) }</td>
 							<td class="num">{ format.Number(m.Total.Archived) }</td>
-							<td class="num">—</td>
+							<td>—</td>
 							<td class="num">{ format.Bytes(m.Total.Memory) }</td>
 							<td class="num">{ format.Number(m.Total.Processed) }</td>
 							<td class={ "num", templ.KV("c-failed", m.Total.Failed > 0) }>{ format.Number(m.Total.Failed) }</td>

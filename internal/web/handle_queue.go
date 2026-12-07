@@ -274,7 +274,7 @@ func (d *deps) queueModel(r *http.Request, a access, queue string, v queueView, 
 		if v.desc {
 			dir = components.SortDesc
 		}
-		m.Sort = components.SortHead{ID: pages.TasksSortID, URL: d.queueURL(name, queue, flip), Dir: dir, Num: true}
+		m.Sort = components.SortHead{ID: pages.TasksSortID, URL: d.queueURL(name, queue, flip), Dir: dir}
 	}
 	d.taskRows(&m, name, queue, tasks, ans.fresh)
 	d.taskActions(&m, a, queue, v)

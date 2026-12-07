@@ -194,7 +194,7 @@ templ serverWorkers(m Server, oob bool) {
 						<td>
 							@components.TimeAbs(w.Started)
 						</td>
-						<td class={ "num", templ.KV("c-long", w.Long) }>{ format.Duration(w.Running) }</td>
+						<td if w.Long { class="c-long" }>{ format.Duration(w.Running) }</td>
 					</tr>
 				}
 			</tbody>
