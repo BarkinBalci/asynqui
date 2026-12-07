@@ -434,10 +434,10 @@ templ stateHeaders(s TaskState, sort components.SortHead) {
 templ stateCells(s TaskState, r TaskRow) {
 	switch s {
 		case StateActive:
-			<td class="num">
+			<td>
 				@optTimeAbs(r.Started)
 			</td>
-			<td class="num">
+			<td>
 				switch true {
 					case r.Started.IsZero():
 						—
@@ -450,27 +450,27 @@ templ stateCells(s TaskState, r TaskRow) {
 		case StatePending:
 			<td class="num">{ format.Number(int64(r.Retried)) }</td>
 		case StateScheduled:
-			<td class="num">
+			<td>
 				@optTimeAbs(r.NextProcessAt)
 			</td>
-			<td class="num">
+			<td>
 				@components.TimeOrDash(r.NextProcessAt)
 			</td>
 		case StateRetry:
-			<td class="num">
+			<td>
 				@components.TimeOrDash(r.NextProcessAt)
 			</td>
 			<td class="mono err-cell c-retry" title={ r.LastErr }><bdi>{ format.PreviewBytes([]byte(r.LastErr), 120) }</bdi></td>
 		case StateArchived:
-			<td class="num">
+			<td>
 				@optTimeAbs(r.ArchivedAt)
 			</td>
 			<td class="mono err-cell c-retry" title={ r.LastErr }><bdi>{ format.PreviewBytes([]byte(r.LastErr), 120) }</bdi></td>
 		case StateCompleted:
-			<td class="num">
+			<td>
 				@optTimeAbs(r.CompletedAt)
 			</td>
-			<td class="num">
+			<td>
 				@optTimeAbs(r.KeptUntil)
 			</td>
 	}

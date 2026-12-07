@@ -219,7 +219,7 @@ func (d *deps) queueRows(m *pages.Queues, name string, v queuesView, rows []conn
 	// Every sort link keeps the chart's state.
 	chart := v
 	chart.sort = queuesSort().parse(nil)
-	heads := queuesSort().heads(v.sort, chart.values(), func(c int) bool { return c >= int(pages.ColSize) },
+	heads := queuesSort().heads(v.sort, chart.values(), func(c int) bool { return c >= int(pages.ColSize) && c != int(pages.ColLatency) },
 		func(q url.Values) string { return d.urlQuery(q, "c", name) })
 	copy(m.Heads[:], heads)
 }
