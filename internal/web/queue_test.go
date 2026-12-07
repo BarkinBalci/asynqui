@@ -142,7 +142,7 @@ func TestQueueTabs(t *testing.T) {
 		row     string
 	}{
 		{"active", []string{"Started", "Running for"}, []string{"act-cancel"}, false, "a0|email:digest|�bin�|Nov 8, 00:41:48|4s"},
-		{"scheduled", []string{"Process at", "In"}, []string{"act-run", "act-archive", "act-delete"}, false, "s0|report||Nov 8, 01:26:52|Nov 8, 01:26:52"},
+		{"scheduled", []string{"Process at", "Due"}, []string{"act-run", "act-archive", "act-delete"}, false, "s0|report||Nov 8, 01:26:52|Nov 8, 01:26:52"},
 		{"retry", []string{"Next retry", "Last error"}, []string{"act-run", "act-archive", "act-delete"}, false, ""},
 		{"archived", []string{"Archived at", "Last error"}, []string{"act-run", "act-delete"}, false, ""},
 		{"completed", []string{"Completed at", "Result kept until"}, []string{"act-delete"}, false, "c0|email:welcome||Nov 8, 00:40:52|Nov 9, 00:40:52"},
