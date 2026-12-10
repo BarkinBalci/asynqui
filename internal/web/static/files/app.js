@@ -653,7 +653,8 @@
 	document.addEventListener("htmx:oobAfterSwap", syncAfterSwap);
 	document.addEventListener("htmx:afterSwap", syncAfterSwap);
 
-	// Then, once per batch of swaps: times, copy buttons, toasts.
+	// Then, once per batch of swaps and before the next paint: times, copy
+	// buttons, toasts.
 	var afterSwapQueued = false;
 	function afterSwap() {
 		restoreFocus();
@@ -661,12 +662,12 @@
 			return;
 		}
 		afterSwapQueued = true;
-		setTimeout(function () {
+		queueMicrotask(function () {
 			afterSwapQueued = false;
 			renderTimes(document);
 			revealCopy(document);
 			armToasts();
-		}, 0);
+		});
 	}
 	document.addEventListener("htmx:afterSettle", afterSwap);
 	document.addEventListener("htmx:oobAfterSwap", afterSwap);
